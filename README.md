@@ -3,9 +3,9 @@
 Mô phỏng hạ tầng mạng và hệ thống doanh nghiệp (**Windows Server + Linux**) sử dụng **KVM/libvirt**.
 
 Dự án tập trung vào ba mục tiêu cốt lõi:
-- **Quản trị danh tính tập trung với Active Directory Domain Services (`corp.internal`) và Group Policy.
-- **Tính sẵn sàng cao cho các dịch vụ lõi: AD Replication, Secondary DNS và DHCP Failover.
-- **Giám sát & cảnh báo tự động với Zabbix 7.0 LTS và Telegram Bot.
+- **Quản trị danh tính tập trung** với Active Directory Domain Services (`corp.internal`) và Group Policy.
+- **Tính sẵn sàng cao cho các dịch vụ lõi**: AD Replication, Secondary DNS và DHCP Failover.
+- **Giám sát & cảnh báo tự động** với Zabbix 7.0 LTS và Telegram Bot.
 
 
 ---
@@ -71,9 +71,17 @@ flowchart TD
 
 ## Kết quả nổi bật
 
-| AD Replication (0 fails) | Linux AD Login (`sales01@corp.internal`) | Telegram Alert (Problem → Resolved) |
+| OPNsense — Gateway & Firewall | DC01 — AD-Integrated DNS | DC01 — OU Structure & GPO Links |
 |---|---|---|
-| ![AD Replication](docs/images/ad-replication-summary.png) | ![Rocky Login](docs/images/rocky01-sales01-login.png) | ![Telegram Alert](docs/images/test-telegram-problem-resolved.png) |
+| ![OPNsense Dashboard](docs/images/opnsense-interfaces-wan-lan.png) | ![DC01 DNS](docs/images/dns-forward-zone-records.png) | ![DC01 GPO Links](docs/images/gpo-links-corpusers.png) |
+
+| AD Replication (0 fails) | Linux AD Login (`sales01@corp.internal`) |
+|---|---|
+| ![AD Replication](docs/images/ad-replication-summary.png) | ![Rocky Login](docs/images/rocky01-sales01-login.png) |
+
+| Zabbix 7.0 LTS — Host Monitoring | Telegram Alert (Problem → Resolved) |
+|---|---|
+| ![Zabbix Hosts](docs/images/zabbix-host-list.png) | ![Telegram Alert](docs/images/test-telegram-problem-resolved.png) |
 
 Xem đầy đủ 7 kịch bản nghiệm thu tại [docs/08-testing.md](docs/08-testing.md).
 
