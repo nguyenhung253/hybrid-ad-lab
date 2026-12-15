@@ -7,6 +7,15 @@ Dự án tập trung vào ba mục tiêu cốt lõi:
 - **Tính sẵn sàng cao cho các dịch vụ lõi**: AD Replication, Secondary DNS và DHCP Failover.
 - **Giám sát & cảnh báo tự động** với Zabbix 7.0 LTS và Telegram Bot.
 
+![KVM/libvirt](https://img.shields.io/badge/KVM_%2F_libvirt-FF6600?style=for-the-badge&logo=qemu&logoColor=white)
+![OPNsense](https://img.shields.io/badge/OPNsense-D94F00?style=for-the-badge&logo=opnsense&logoColor=white)
+![Windows Server 2022](https://img.shields.io/badge/Windows_Server_2022-0078D4?style=for-the-badge)
+![Active Directory](https://img.shields.io/badge/Active_Directory-005A9E?style=for-the-badge)
+![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge)
+![Rocky Linux](https://img.shields.io/badge/Rocky_Linux_9-10B981?style=for-the-badge&logo=rockylinux&logoColor=white)
+![Zabbix](https://img.shields.io/badge/Zabbix_7.0_LTS-D40000?style=for-the-badge)
+![Telegram](https://img.shields.io/badge/Telegram_Bot_API-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
+
 
 ---
 
@@ -66,6 +75,7 @@ flowchart TD
 | 07 | [Monitoring & Alerting (Zabbix + Telegram)](docs/07-zabbix-telegram.md) | Zabbix 7.0 LTS (LEMP), tuning MariaDB cho 2 GB RAM, Zabbix Agent 2, Telegram Webhook |
 | 08 | [Kiểm thử nghiệm thu](docs/08-testing.md) | 7 kịch bản kiểm thử toàn diện kèm ảnh bằng chứng |
 | 09 | [Troubleshooting](docs/09-troubleshooting.md) | Nhật ký xử lý sự cố: VirtIO (`drvload`), DSRM password, `NlaSvc` Public Profile, NTP drift |
+| 10 | [Design Decisions & Q&A](docs/10-design-decisions-qa.md) | Giải thích lý do kỹ thuật & câu hỏi phản biện/phỏng vấn cho từng phân hệ |
 
 ---
 
@@ -75,9 +85,9 @@ flowchart TD
 |---|---|---|
 | ![OPNsense Dashboard](docs/images/opnsense-interfaces-wan-lan.png) | ![DC01 DNS](docs/images/dns-forward-zone-records.png) | ![DC01 GPO Links](docs/images/gpo-links-corpusers.png) |
 
-| AD Replication (0 fails) | Linux AD Login (`sales01@corp.internal`) |
+| AD Replication (0 fails) | DC01 — DHCP Scope & Leases |
 |---|---|
-| ![AD Replication](docs/images/ad-replication-summary.png) | ![Rocky Login](docs/images/rocky01-sales01-login.png) |
+| ![AD Replication](docs/images/ad-replication-summary.png) | ![DC01 DHCP Leases](docs/images/dhcp-scope-leases.png) |
 
 | Zabbix 7.0 LTS — Host Monitoring | Telegram Alert (Problem → Resolved) |
 |---|---|
@@ -103,37 +113,6 @@ lab-ad/
     ├── 07-zabbix-telegram.md
     ├── 08-testing.md
     ├── 09-troubleshooting.md
+    ├── 10-design-decisions-qa.md
     └── images/                 # 29 ảnh bằng chứng triển khai & kiểm thử
 ```
-
----
-
-## Công nghệ sử dụng
-
-**Ảo hóa & Mạng**
-
-![Fedora](https://img.shields.io/badge/Fedora_45-51A2DA?style=for-the-badge&logo=fedora&logoColor=white)
-![KVM/QEMU](https://img.shields.io/badge/KVM_%2F_QEMU-FF6600?style=for-the-badge&logo=qemu&logoColor=white)
-![libvirt](https://img.shields.io/badge/libvirt_%2F_VirtIO-334155?style=for-the-badge&logo=linux&logoColor=white)
-![Btrfs](https://img.shields.io/badge/Btrfs_No__COW-0F766E?style=for-the-badge)
-![OPNsense](https://img.shields.io/badge/OPNsense_26.7-D94F00?style=for-the-badge&logo=opnsense&logoColor=white)
-
-**Windows Enterprise & Identity**
-
-![Windows Server 2022](https://img.shields.io/badge/Windows_Server_2022-0078D4?style=for-the-badge)
-![Active Directory](https://img.shields.io/badge/Active_Directory-005A9E?style=for-the-badge)
-![DNS & DHCP Failover](https://img.shields.io/badge/DNS_%26_DHCP_Failover-0284C7?style=for-the-badge)
-![Group Policy](https://img.shields.io/badge/Group_Policy_(GPO)-1D4ED8?style=for-the-badge)
-![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge)
-![Windows 10](https://img.shields.io/badge/Windows_10_22H2-00A4EF?style=for-the-badge)
-
-**Linux & Giám sát cảnh báo**
-
-![Rocky Linux](https://img.shields.io/badge/Rocky_Linux_9.9-10B981?style=for-the-badge&logo=rockylinux&logoColor=white)
-![cloud-init](https://img.shields.io/badge/cloud--init-059669?style=for-the-badge&logo=linux&logoColor=white)
-![SSSD Kerberos](https://img.shields.io/badge/realmd_%2F_SSSD_%2F_Kerberos-047857?style=for-the-badge)
-![Zabbix](https://img.shields.io/badge/Zabbix_7.0_LTS-D40000?style=for-the-badge)
-![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=for-the-badge&logo=mariadb&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
-![PHP-FPM](https://img.shields.io/badge/PHP--FPM-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![Telegram](https://img.shields.io/badge/Telegram_Bot_API-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)
