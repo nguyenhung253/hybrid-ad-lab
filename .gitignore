@@ -1,0 +1,29 @@
+# Secrets — không bao giờ commit
+*.env
+.env*
+secrets.*
+*secret*
+*.key
+*.pem
+*.pfx
+*token*
+
+# Dữ liệu user thật (chỉ commit file *.sample.csv)
+*.csv
+!*.sample.csv
+
+# VM images & ISO
+*.iso
+*.qcow2
+*.img
+*.vmdk
+
+# Ghi chú nội bộ
+context-lab.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
